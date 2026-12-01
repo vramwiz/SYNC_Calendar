@@ -35,4 +35,4 @@ AviUtl ExEdit2 2.1.16 以降で使用できます。
 
 ## ライセンス
 
-本体は GPL-3.0-only です。SDK 由来の定義のライセンスは別記しています。[LICENSE](LICENSE) / [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+本体は GPL-3.0-only です。[LICENSE](LICENSE) / [COMPONENT_NOTICES.md](COMPONENT_NOTICES.md)
