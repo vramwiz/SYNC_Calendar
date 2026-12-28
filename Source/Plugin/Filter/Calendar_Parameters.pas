@@ -65,7 +65,7 @@ begin
   AddSelect(EffectItem, '演出', Ord(ceNone), @EffectOptions[0]);
 
   AddGroup(TimeGroup, '時間設定', 1);
-  AddTrack(DelayItem, '演出開始までの時間', 0, 0, MaxTiming, 0.01);
+  AddTrack(DelayItem, '演出開始', 0, 0, MaxTiming, 0.01);
   AddTrack(DurationItem, '演出時間', 1, 0, MaxDuration, 0.01);
   AddGroup(TimeEnd, '', 0);
 

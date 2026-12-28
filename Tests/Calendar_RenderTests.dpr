@@ -456,7 +456,7 @@ begin
     Base := Item('基準年月日', 'string');
     Target := Item('目標年月日', 'string');
     Holidays := Item('祝日', 'text');
-    Delay := Item('演出開始までの時間', 'track');
+    Delay := Item('演出開始', 'track');
     Duration := Item('演出時間', 'track');
     Volume := Item('音量', 'track');
     HolidayColor := Item('日曜日・祝日文字色', 'color');
