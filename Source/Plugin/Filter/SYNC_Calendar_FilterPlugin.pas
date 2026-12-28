@@ -112,7 +112,7 @@ begin
   begin
     SetupPluginTable(FILTER_FLAG_VIDEO or FILTER_FLAG_AUDIO or FILTER_FLAG_INPUT or
       FILTER_FLAG_USERDATA, 'カレンダー演出', 'SYNC',
-      'カレンダー演出 / SYNC_Calendar v1.0.0', CalendarVideo, CalendarAudio);
+      'カレンダー演出 / SYNC_Calendar v1.0.1', CalendarVideo, CalendarAudio);
     RegisterCalendarParameters;
     GetPluginTable^.Func_Create := CreateCalendar;
     GetPluginTable^.Func_Destroy := DestroyCalendar;

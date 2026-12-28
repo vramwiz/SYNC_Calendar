@@ -170,6 +170,24 @@ begin
   Volume^.Value := 50;
 end;
 
+procedure CheckWallMount;
+var
+  Vertices: PVertex;
+  I, RearVertices: Integer;
+begin
+  Vertices := PVertex(Mesh.Memory);
+  RearVertices := 0;
+  for I := 0 to VertexCount - 1 do
+    if Vertices[I].NZ = 1 then
+    begin
+      Check(Vertices[I].Z = 0, 'Rear face lies exactly on the wall at Z=0');
+      Inc(RearVertices);
+    end
+    else
+      Check(Vertices[I].Z < 0, 'Calendar layers are in front of the wall');
+  Check(RearVertices > 0, 'Rear face is present');
+end;
+
 procedure VerifyTimeline;
 var
   K: TCalendarKind;
@@ -181,6 +199,7 @@ begin
     ResetParams;
     ItemKind^.Value := Ord(K);
     Initial := Render(0, 'kind-' + IntToStr(Ord(K)));
+    CheckWallMount;
     Check(Initial = Render(12), 'None should ignore target');
     Base^.Value := DefaultTargetDate;
     Ended := Render(0);
@@ -209,6 +228,13 @@ begin
     Check(Render(1.25) = Initial, 'Descending ends on December');
     Duration^.Value := 0;
     Check((Render(0.249) = Ended) and (Render(0.25) = Initial), 'Zero-length switch');
+
+    Delay^.Value := 4;
+    Duration^.Value := 12;
+    Check(Render(3.99) = Ended, 'Start delay can exceed the duration limit');
+    Mid := Render(5.5);
+    Check((Mid <> Ended) and (Mid <> Initial) and (Render(7) = Initial),
+      'A saved duration above the limit still completes in three seconds');
   end;
   ResetParams;
   ItemEffect^.Value := Ord(ceTurn);
@@ -438,6 +464,7 @@ begin
       (string(Base^.Value) = DefaultBaseDate) and (string(Target^.Value) = DefaultTargetDate) and
       (string(Holidays^.Value) = DefaultHolidays) and (Delay^.Value = 0) and
       (Duration^.Value = 1) and (Volume^.Value = 50), 'Registered defaults');
+    Check((Duration^.S = 0) and (Duration^.E = 3), 'Registered duration range');
 
     Obj.ChannelNum := 2;
     Scene.SampleRate := 48000;
@@ -475,6 +502,8 @@ begin
       Check((CameraOff = Older) and (CameraRead = 1), '2.1.17 camera off fallback');
       ForcedCamera := 1;
       Check(Render(0.46) <> CameraOff, 'Camera GPU depth path');
+      Render(0);
+      CheckWallMount;
       ResetParams;
       ForcedCamera := 0;
       I := CameraRead;

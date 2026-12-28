@@ -18,6 +18,8 @@ implementation
 uses AviUtl2FilterTypes, PluginFilterTable;
 
 const
+  MaxDuration = 3;
+
   KindOptions: array[0..3] of TFILTER_ITEM_SELECT_ITEM = (
     (Name:'月めくり（全体表示型）'; Value:Ord(ckMonth)),
     (Name:'月めくり（イラスト型）'; Value:Ord(ckIllustrated)),
@@ -64,7 +66,7 @@ begin
 
   AddGroup(TimeGroup, '時間設定', 1);
   AddTrack(DelayItem, '演出開始までの時間', 0, 0, MaxTiming, 0.01);
-  AddTrack(DurationItem, '演出時間', 1, 0, MaxTiming, 0.01);
+  AddTrack(DurationItem, '演出時間', 1, 0, MaxDuration, 0.01);
   AddGroup(TimeEnd, '', 0);
 
   AddText(HolidaysItem, '祝日', DefaultHolidays);
@@ -96,7 +98,7 @@ begin
 
   ReadPages(Result, BaseItem.Value, TargetItem.Value);
   Result.StartTime := FiniteRange(DelayItem.Value, 0, 0, MaxTiming);
-  Result.Duration := FiniteRange(DurationItem.Value, 1, 0, MaxTiming);
+  Result.Duration := FiniteRange(DurationItem.Value, 1, 0, MaxDuration);
   Result.Volume := FiniteRange(VolumeItem.Value, 50, 0, 100) / 100;
   Result.Holidays := ParseHolidays(HolidaysItem.Value);
   for C := Low(TCalendarColor) to High(TCalendarColor) do

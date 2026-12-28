@@ -72,6 +72,9 @@ uses System.Math, System.SysUtils;
 const
   // 標準描画の座標変換に必要な画像入力。実際の紙面は DrawPoly が出力する。
   AnchorPixel: TPIXEL_RGBA = (R:255; G:255; B:255; A:255);
+  BackboardDepth = 18;
+  BackFaceOffset = 0.42;
+  MountingPlaneZ: Single = BackboardDepth + BackFaceOffset;
 
 function Smooth(X: Double): Double;
 begin
@@ -352,7 +355,7 @@ begin
   for T in Batch.Art do
   begin
     Lift := T.Lift;
-    if Batch.Back then Lift := Lift + 0.42;
+    if Batch.Back then Lift := Lift + BackFaceOffset;
     for I := 0 to 2 do
     begin
       Corner := I;
@@ -383,6 +386,8 @@ begin
         V.Y := Point.Y;
         V.Z := P.Z + Lift * V.NZ;
       end;
+      // 紙面基準で作った頂点を、台紙の裏面が Z=0 になるように移す。
+      V.Z := V.Z - MountingPlaneZ;
       V.R := ((Point.Color shr 16) and 255) * (Light / 255);
       V.G := ((Point.Color shr 8) and 255) * (Light / 255);
       V.B := (Point.Color and 255) * (Light / 255);
@@ -420,7 +425,7 @@ begin
 
   FBatches.Clear;
   Queue(FBoard, FlatPose(0, 4));
-  Queue(FBoardBack, FlatPose(0, 18), 1, True);
+  Queue(FBoardBack, FlatPose(0, BackboardDepth), 1, True);
   QueuePages(Frame, S.Effect in [ceFlutter, ceReverseFlutter]);
   Queue(FBinding, FlatPose(FLayout.Top, 0));
 
@@ -455,7 +460,8 @@ begin
         CenterZ := (B.Pose.Z + B.Pose.EndZ) * 0.5;
       end;
       if B.Art = FBinding then CenterZ := CenterZ - 4;
-      if B.Back then CenterZ := CenterZ + 0.21 * (B.Pose.CosTop + B.Pose.CosBottom);
+      if B.Back then
+        CenterZ := CenterZ + BackFaceOffset * 0.5 * (B.Pose.CosTop + B.Pose.CosBottom);
       B.Depth := AxisX * CenterX + AxisY * CenterY + AxisZ * CenterZ;
     end;
     FBatches[I] := B;

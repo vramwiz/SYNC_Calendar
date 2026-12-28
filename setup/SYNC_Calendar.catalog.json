@@ -68,6 +68,16 @@
                                              "XXH3_128":  "c5d0f11cd4df2bc79cc612f8e4fb124c"
                                          }
                                      ]
+                        },
+                        {
+                            "version":  "v1.0.1",
+                            "release_date":  "2026-12-28",
+                            "file":  [
+                                         {
+                                             "path":  "{pluginsDir}/SYNC_Calendar/SYNC_Calendar.auf2",
+                                             "XXH3_128":  "b6e8b23a427651ba583ddcad78eb9d1f"
+                                         }
+                                     ]
                         }
                     ]
     }
